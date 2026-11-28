@@ -1,6 +1,18 @@
 # Changelog
 
-## 6.0.0 - Unreleased
+## 6.1.0 - 2026-11-28
+
+### Added — workspace default comments
+
+- **Posty5 Social Publisher Workspace:** Get / Set / Resolve Default Comments. A workspace keeps up to 10
+  default comments, each limited to post types (short video, long video, image, text; empty = all) and to
+  platforms. Set replaces the whole list and takes the workspace's version.
+- **Posty5 Social Publisher Post:** an **Add Default Comments** option (default on) on every publish operation.
+  The API adds the saved defaults after your own comments, and each is charged like any other comment. Turn it
+  off to send only your own. Comments now go up to 10 per platform.
+
+
+## 6.0.0
 
 Breaking: the **Posty5 Store** node is removed. The Online Store Builder left
 Posty5 on 2026-10-26 (owner decision D22): it is now Storvivo (storvivo.com), a

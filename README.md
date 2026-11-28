@@ -290,6 +290,11 @@ Manage social media workspaces/organizations.
 - List - List all workspaces
 - Update - Modify workspace
 - Delete - Remove workspace
+- Get Default Comments - The comments every new post to the workspace starts with
+- Set Default Comments - Replace them (at most 10, JSON list; needs the workspace's version). Each comment added to a post is charged like any other
+- Resolve Default Comments - Preview what a new post of one type would get
+
+The **Posty5 Social Publisher Post** node adds these defaults to every post unless **Add Default Comments** is off.
 
 ### 7. Posty5 Social Publisher Post
 

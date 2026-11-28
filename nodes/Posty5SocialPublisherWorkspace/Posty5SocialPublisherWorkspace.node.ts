@@ -52,6 +52,24 @@ export class Posty5SocialPublisherWorkspace implements INodeType {
 						description: 'Get workspace details for creating new post',
 						action: 'Get workspace for new post',
 					},
+					{
+						name: 'Get Default Comments',
+						value: 'getDefaultComments',
+						description: 'Get the comments every new post to this workspace starts with',
+						action: 'Get workspace default comments',
+					},
+					{
+						name: 'Set Default Comments',
+						value: 'setDefaultComments',
+						description: 'Replace the workspace default comments (at most 10). Each comment added to a post is charged like any other.',
+						action: 'Set workspace default comments',
+					},
+					{
+						name: 'Resolve Default Comments',
+						value: 'resolveDefaultComments',
+						description: 'Preview the default comments a new post of one type would get',
+						action: 'Resolve workspace default comments',
+					},
 				],
 				default: 'list',
 			},
@@ -64,11 +82,46 @@ export class Posty5SocialPublisherWorkspace implements INodeType {
 				required: true,
 				displayOptions: {
 					show: {
-						operation: ['get', 'getForNewPost'],
+						operation: ['get', 'getForNewPost', 'getDefaultComments', 'setDefaultComments', 'resolveDefaultComments'],
 					},
 				},
 				default: '',
 				description: 'The ID of the workspace',
+			},
+
+			// Default comments
+			{
+				displayName: 'Version',
+				name: 'version',
+				type: 'number',
+				required: true,
+				displayOptions: { show: { operation: ['setDefaultComments'] } },
+				default: 0,
+				description: "The workspace's __v as you read it (from Get). A stale one is refused with a version conflict.",
+			},
+			{
+				displayName: 'Default Comments (JSON)',
+				name: 'defaultComments',
+				type: 'json',
+				required: true,
+				displayOptions: { show: { operation: ['setDefaultComments'] } },
+				default: '[{ "text": "Thanks for watching!", "postTypes": ["shortVideo"], "delayMinutes": 0 }]',
+				description:
+					'The whole list (an empty list clears it). Each item: text (required), delayMinutes (0-1440), imageUrl, isActive, postTypes (shortVideo, longVideo, image, text; empty = all), postToFacebook, postToInstagram, postToYoutube, postToThreads, postToTwitter.',
+			},
+			{
+				displayName: 'Post Type',
+				name: 'postType',
+				type: 'options',
+				displayOptions: { show: { operation: ['resolveDefaultComments'] } },
+				options: [
+					{ name: 'Short Video', value: 'shortVideo' },
+					{ name: 'Long Video', value: 'longVideo' },
+					{ name: 'Image', value: 'image' },
+					{ name: 'Text', value: 'text' },
+				],
+				default: 'shortVideo',
+				description: 'The kind of post to preview',
 			},
 
 			// List operation fields
@@ -127,6 +180,35 @@ export class Posty5SocialPublisherWorkspace implements INodeType {
 					responseData = await makeApiRequest.call(this, apiKey, {
 						method: 'GET',
 						endpoint: `${API_ENDPOINTS.SOCIAL_PUBLISHER_WORKSPACE}/${encodePathSegment(workspaceId)}/for-new-post`,
+					});
+				} else if (operation === 'getDefaultComments') {
+					const workspaceId = this.getNodeParameter('workspaceId', i) as string;
+					const workspace = await makeApiRequest.call(this, apiKey, {
+						method: 'GET',
+						endpoint: `${API_ENDPOINTS.SOCIAL_PUBLISHER_WORKSPACE}/${encodePathSegment(workspaceId)}`,
+					});
+					responseData = { comments: workspace?.defaultComments ?? [], __v: workspace?.__v };
+				} else if (operation === 'setDefaultComments') {
+					const workspaceId = this.getNodeParameter('workspaceId', i) as string;
+					const version = this.getNodeParameter('version', i) as number;
+					const raw = this.getNodeParameter('defaultComments', i);
+					const comments = typeof raw === 'string' ? JSON.parse(raw) : raw;
+					if (!Array.isArray(comments)) throw new Error('Default Comments must be a JSON array.');
+					const envelope = await makeApiRequest.call(this, apiKey, {
+						method: 'PUT',
+						endpoint: `${API_ENDPOINTS.SOCIAL_PUBLISHER_WORKSPACE}/${encodePathSegment(workspaceId)}/default-comments`,
+						body: { comments },
+						version,
+						returnEnvelope: true,
+					});
+					responseData = { comments: envelope?.result ?? [], __v: envelope?.version };
+				} else if (operation === 'resolveDefaultComments') {
+					const workspaceId = this.getNodeParameter('workspaceId', i) as string;
+					const postType = this.getNodeParameter('postType', i) as string;
+					responseData = await makeApiRequest.call(this, apiKey, {
+						method: 'GET',
+						endpoint: `${API_ENDPOINTS.SOCIAL_PUBLISHER_WORKSPACE}/${encodePathSegment(workspaceId)}/default-comments/resolved`,
+						qs: { postType },
 					});
 				} else if (operation === 'list') {
 					const returnAll = this.getNodeParameter('returnAll', i, false) as boolean;
