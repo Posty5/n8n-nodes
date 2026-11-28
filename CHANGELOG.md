@@ -1,6 +1,6 @@
 # Changelog
 
-## 6.0.0 - Unreleased
+## 6.1.0 - 2026-11-28
 
 ### Added — workspace default comments
 
@@ -11,6 +11,8 @@
   The API adds the saved defaults after your own comments, and each is charged like any other comment. Turn it
   off to send only your own. Comments now go up to 10 per platform.
 
+
+## 6.0.0
 
 Breaking: the **Posty5 Store** node is removed. The Online Store Builder left
 Posty5 on 2026-10-26 (owner decision D22): it is now Storvivo (storvivo.com), a
