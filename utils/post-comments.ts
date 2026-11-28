@@ -19,7 +19,7 @@ export interface IPostCommentPayload {
 }
 
 /** At most this many. Enforced server-side; mirrored here so the node can stop first. */
-export const MAX_POST_COMMENTS = 5;
+export const MAX_POST_COMMENTS = 10;
 
 /** One entry of the `comments` fixedCollection, as n8n hands it back. */
 interface IRawComment {

@@ -532,7 +532,23 @@ export class Posty5SocialPublisherPost implements INodeType {
 				],
 			},
 
-			// Up to five comments, in the order they post. A fixedCollection
+			// Saved default comments (workspace defaults for the post type, plus
+			// account defaults marked "also add to workspace posts"). The API adds
+			// them unless this is off; each one is charged like any other comment.
+			{
+				displayName: 'Add Default Comments',
+				name: 'allowPostDefaultComments',
+				type: 'boolean',
+				default: true,
+				displayOptions: {
+					show: {
+						operation: ['publishVideo', 'publishVideoToAccount', 'publishImage', 'publishImageToAccount', 'publishLongVideo', 'publishLongVideoToAccount'],
+					},
+				},
+				description:
+					"Whether to add the saved default comments after your own: the workspace's for this post type plus account defaults marked for workspace posts, or the account's own. Each added comment is charged like any other. Nothing is added when the plan does not include comments.",
+			},
+			// Up to ten comments per platform, in the order they post. A fixedCollection
 			// rather than a plain collection because n8n's `multipleValues` is
 			// what gives an "Add Comment" button that produces a LIST.
 			{
@@ -541,14 +557,14 @@ export class Posty5SocialPublisherPost implements INodeType {
 				type: 'fixedCollection',
 				placeholder: 'Add Comment',
 				default: {},
-				typeOptions: { multipleValues: true, maxValue: 5, sortable: true },
+				typeOptions: { multipleValues: true, maxValue: 10, sortable: true },
 				displayOptions: {
 					show: {
 						operation: ['publishVideo', 'publishVideoToAccount', 'publishImage', 'publishImageToAccount'],
 					},
 				},
 				description:
-					'Up to five comments posted under each enabled platform once the post is published. 25 credits each, charged per comment that actually posts. TikTok is never one of them.',
+					'Up to ten comments posted under each enabled platform once the post is published. 25 credits each, charged per comment that actually posts. TikTok is never one of them.',
 				options: [
 					{
 						displayName: 'Comment',
@@ -1042,6 +1058,7 @@ export class Posty5SocialPublisherPost implements INodeType {
 					if (postComments.length) {
 						postBody.comments = postComments;
 					}
+					postBody.allowPostDefaultComments = this.getNodeParameter('allowPostDefaultComments', i, true) as boolean;
 
 					// Create post. An uploaded video is created under the id
 					// `generate-upload-urls` reserved: its files live in that id's
@@ -1107,6 +1124,7 @@ export class Posty5SocialPublisherPost implements INodeType {
 					if (imageComments.length) {
 						imagePostBody.comments = imageComments;
 					}
+					imagePostBody.allowPostDefaultComments = this.getNodeParameter('allowPostDefaultComments', i, true) as boolean;
 
 					const endpoint =
 						`${API_ENDPOINTS.SOCIAL_PUBLISHER_POST}/image/${isWorkspace ? 'workspace' : 'account'}` +
@@ -1252,6 +1270,7 @@ export class Posty5SocialPublisherPost implements INodeType {
 						longVideoBody.instagram = lvInstagram;
 					}
 
+					longVideoBody.allowPostDefaultComments = this.getNodeParameter('allowPostDefaultComments', i, true) as boolean;
 					const lvComment = this.getNodeParameter('comment', i, {}) as any;
 					if (
 						lvComment &&
