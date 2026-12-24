@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Posty5 QR Code:** **Pixels** and **Pixels Consent Acknowledged** in Additional Fields on Create and Update (dynamic
+  codes only, Pro plan and above). On Update, an added but empty Pixels field removes the stored pixels.
+
 ## 6.1.0 - 2026-11-28
 
 ### Added — workspace default comments

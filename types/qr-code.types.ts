@@ -3,6 +3,7 @@
  * Type definitions for QR Code operations
  */
 
+import type { IPixelBody } from './short-link-controls.types';
 import { ICreatedAtRangeFilters, IPaginationResponse } from './common';
 
 /**
@@ -377,7 +378,7 @@ export interface IQRCodeFullDetailsResponse extends IQRCode {
  * supplies the design, and the server builds `options.text` from
  * `qrCodeTarget`, so nothing a client puts there changes what the image encodes.
  */
-export interface IQRCodeWriteRequest {
+export interface IQRCodeWriteRequest extends IPixelBody {
 	name?: string;
 	/** Required for every API-key call. */
 	templateId: string;
