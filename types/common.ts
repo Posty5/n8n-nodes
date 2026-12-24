@@ -80,6 +80,9 @@ export type CreatedFromType =
 	| 'zapier'
 	| 'api';
 
+/** Which page a short link shows while its landing page is on. */
+export type LandingPageModeType = 'confirm' | 'auto';
+
 /**
  * The Additional Fields the Short Link and QR Code nodes share, as n8n hands
  * them over. A key is present only when the user added that field; on Update a
@@ -89,6 +92,8 @@ export interface ILinkToolAdditionalFields {
 	tag?: string;
 	refId?: string;
 	isEnableLandingPage?: boolean;
+	/** Short links only. */
+	landingPageMode?: LandingPageModeType;
 	pageTitle?: string;
 	pageDescription?: string;
 	/** Deprecated (≤ 4.4.0 put the template here); read only when Template is empty. */
@@ -128,6 +133,7 @@ export interface ILinkToolCommonBody {
 	templateType?: string;
 	createdFrom?: string;
 	isEnableLandingPage?: boolean;
+	landingPageMode?: LandingPageModeType;
 	pageInfo?: ILinkToolPageInfo;
 }
 

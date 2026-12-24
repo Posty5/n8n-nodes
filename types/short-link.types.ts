@@ -3,7 +3,7 @@
  * Type definitions for Short Link operations
  */
 
-import { ICreatedAtRangeFilters, ILinkToolAdditionalFields, IPaginationResponse } from './common';
+import { ICreatedAtRangeFilters, ILinkToolAdditionalFields, IPaginationResponse, LandingPageModeType } from './common';
 import type { IShortLinkControlBody, IShortLinkControlFields } from './short-link-controls.types';
 
 /**
@@ -101,6 +101,7 @@ export interface IShortLinkResponse {
 	templateId?: string;
 	qrCodeTemplateName?: string;
 	isEnableLandingPage?: boolean;
+	landingPageMode?: LandingPageModeType;
 	pageInfo?: IPageInfoResponse;
 	qrCodeLandingPageURL: string;
 	qrCodeDownloadURL: string;
@@ -157,6 +158,7 @@ export interface ICreateShortLinkRequest extends IShortLinkControlBody {
 	templateId: string;
 	customLandingId?: string | null;
 	isEnableLandingPage?: boolean | null;
+	landingPageMode?: LandingPageModeType | null;
 	pageInfo?: IPageInfo;
 	/** An http(s) link or an app link; left out, the target page's own deep link is used. */
 	androidUrl?: string | null;
@@ -178,6 +180,7 @@ export interface IUpdateShortLinkRequest extends IShortLinkControlBody {
 	templateId: string;
 	templateType?: string | null;
 	isEnableLandingPage?: boolean | null;
+	landingPageMode?: LandingPageModeType | null;
 	pageInfo?: IPageInfo;
 	subCategory?: number | null;
 	createdFrom?: string | null;

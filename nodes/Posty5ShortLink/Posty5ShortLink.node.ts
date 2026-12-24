@@ -298,7 +298,31 @@ export class Posty5ShortLink implements INodeType {
 						type: 'boolean',
 						default: false,
 						description:
-							'Whether visitors see a Posty5 page with the title and description below before they continue, instead of a direct redirect',
+							'Whether visitors see a Posty5 page before the destination, instead of a direct redirect',
+					},
+					{
+						displayName: 'Landing Page Mode',
+						name: 'landingPageMode',
+						type: 'options',
+						displayOptions: {
+							show: {
+								isEnableLandingPage: [true],
+							},
+						},
+						options: [
+							{
+								name: 'Confirmation Page',
+								value: 'confirm',
+								description: 'Shows the destination, your title and description, and a Continue button',
+							},
+							{
+								name: 'Quick Redirect Page',
+								value: 'auto',
+								description: 'Loads your Google Analytics and pixels, then forwards by itself',
+							},
+						],
+						default: 'confirm',
+						description: 'Which page visitors see. On Update, leave it out to keep the current one.',
 					},
 					{
 						displayName: 'Page Description',
@@ -310,7 +334,7 @@ export class Posty5ShortLink implements INodeType {
 							},
 						},
 						default: '',
-						description: 'Landing page description. Required when Landing Page is on.',
+						description: 'Confirmation page description. Left empty, the destination page\'s own is used.',
 					},
 					{
 						displayName: 'Page Title',
@@ -322,7 +346,7 @@ export class Posty5ShortLink implements INodeType {
 							},
 						},
 						default: '',
-						description: 'Landing page title. Required when Landing Page is on.',
+						description: 'Confirmation page title. Left empty, the destination page\'s own is used.',
 					},
 					{
 						displayName: 'Reference ID',
