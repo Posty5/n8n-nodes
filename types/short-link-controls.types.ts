@@ -8,20 +8,8 @@ import type { LINK_CAMPAIGN_COLORS, LINK_PIXEL_PROVIDERS } from '../utils/consta
 export type LinkPixelProviderType = (typeof LINK_PIXEL_PROVIDERS)[number];
 export type LinkCampaignColorType = (typeof LINK_CAMPAIGN_COLORS)[number];
 
-/** The pixel fields as the node hands them over (short links and dynamic QR codes). */
-export interface IPixelFields {
-	pixels?: { pixel?: IShortLinkPixel[] };
-	pixelsConsentAcknowledged?: boolean;
-}
-
-/** The pixel keys of a create / update body. */
-export interface IPixelBody {
-	pixels?: IShortLinkPixel[] | null;
-	pixelsConsentAcknowledged?: boolean;
-}
-
 /** The control fields of the Create / Update Additional Fields and of Set Rules' Rules. */
-export interface IShortLinkControlFields extends IPixelFields {
+export interface IShortLinkControlFields {
 	tags?: string;
 	campaignId?: string;
 	activeFrom?: string;
@@ -33,6 +21,8 @@ export interface IShortLinkControlFields extends IPixelFields {
 	utm?: { values?: IShortLinkUtm };
 	routingRules?: string | unknown[];
 	variants?: string | unknown[];
+	pixels?: { pixel?: IShortLinkPixel[] };
+	pixelsConsentAcknowledged?: boolean;
 	healthMonitor?: boolean;
 }
 

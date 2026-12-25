@@ -145,10 +145,6 @@ Max Scans and Fallback URL (where gated scans go). Shown on Create for Dynamic
 and on Update. On Update, leave it empty to keep the current rules; any rule set
 replaces all of them, and Clear Scan Rules removes them. Outputs carry `access`.
 
-**Pixels** (Additional Fields; dynamic codes, Pro plan and above): up to five
-ad-platform pixels, one per provider, fired when the code is scanned. The first
-time, turn on Pixels Consent Acknowledged.
-
 **Dynamic-only types.** App Store Links and File have no static form: Mode is
 hidden and the node always sends `mode: dynamic` (Scan Rules are shown on
 Create). A Social Profile code with 2 or more profiles is sent as dynamic too.

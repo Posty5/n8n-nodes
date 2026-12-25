@@ -18,8 +18,6 @@ import {
 } from './constants';
 import { hasField, toText } from './link-tool.helpers';
 import type {
-	IPixelBody,
-	IPixelFields,
 	ILinkCampaignBody,
 	ILinkCampaignFields,
 	ILinkCampaignLookupItem,
@@ -95,21 +93,10 @@ export function buildAccess(fields: IShortLinkControlFields, mode: ControlsMode)
 }
 
 /** The pixels of a multiple-value fixedCollection, the ones with an ID. */
-export function buildPixels(fields: IPixelFields): IShortLinkPixel[] {
+export function buildPixels(fields: IShortLinkControlFields): IShortLinkPixel[] {
 	return (fields.pixels?.pixel || [])
 		.map((pixel) => ({ provider: pixel.provider, id: toText(pixel.id).trim() }))
 		.filter((pixel) => pixel.provider && pixel.id);
-}
-
-/** The pixel keys of a body: on update an added but empty Pixels field removes the stored ones. */
-export function buildPixelFields(fields: IPixelFields, mode: ControlsMode): IPixelBody {
-	const body: IPixelBody = {};
-	if (hasField(fields, 'pixels')) {
-		const pixels = buildPixels(fields);
-		if (pixels.length || mode === 'update') body.pixels = pixels;
-	}
-	if (fields.pixelsConsentAcknowledged === true) body.pixelsConsentAcknowledged = true;
-	return body;
 }
 
 /**
@@ -151,7 +138,13 @@ export function buildControlFields(
 		if (list.length || mode === 'update') body[key] = list;
 	}
 
-	Object.assign(body, buildPixelFields(fields, mode));
+	if (hasField(fields, 'pixels')) {
+		const pixels = buildPixels(fields);
+		if (pixels.length || mode === 'update') body.pixels = pixels;
+	}
+	if (typeof fields.pixelsConsentAcknowledged === 'boolean' && fields.pixelsConsentAcknowledged) {
+		body.pixelsConsentAcknowledged = true;
+	}
 	if (typeof fields.healthMonitor === 'boolean') body.health = { enabled: fields.healthMonitor };
 
 	return body;

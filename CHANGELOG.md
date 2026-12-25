@@ -13,13 +13,6 @@
 - **Posty5 Short Link:** Page Title and Page Description are optional while Landing Page is on. An empty one is
   filled from the destination page.
 
-## Unreleased
-
-### Added
-
-- **Posty5 QR Code:** **Pixels** and **Pixels Consent Acknowledged** in Additional Fields on Create and Update (dynamic
-  codes only, Pro plan and above). On Update, an added but empty Pixels field removes the stored pixels.
-
 ## 6.1.0 - 2026-11-28
 
 ### Added — workspace default comments

@@ -42,47 +42,6 @@ export function buildUtmProperty(description: string): INodeProperties {
 	};
 }
 
-/** The pixels and their acknowledgement: short links and dynamic QR codes. */
-export const PIXEL_FIELDS: INodeProperties[] = [
-	{
-		displayName: 'Pixels',
-		name: 'pixels',
-		type: 'fixedCollection',
-		typeOptions: { multipleValues: true },
-		default: {},
-		placeholder: 'Add Pixel',
-		description: 'Retargeting pixels fired before the redirect (one per provider, max 5)',
-		options: [
-			{
-				displayName: 'Pixel',
-				name: 'pixel',
-				values: [
-					{
-						displayName: 'Provider',
-						name: 'provider',
-						type: 'options',
-						options: LINK_PIXEL_PROVIDERS.map((value) => ({ name: PIXEL_PROVIDER_LABELS[value], value })),
-						default: 'meta',
-					},
-					{
-						displayName: 'Pixel ID',
-						name: 'id',
-						type: 'string',
-						default: '',
-					},
-				],
-			},
-		],
-	},
-	{
-		displayName: 'Pixels Consent Acknowledged',
-		name: 'pixelsConsentAcknowledged',
-		type: 'boolean',
-		default: false,
-		description: 'Whether you confirm a lawful basis for tracking visitors. Required the first time pixels are set.',
-	},
-];
-
 /** The access / routing / variants / UTM / pixels fields (Set Rules and the Additional Fields). */
 const RULE_FIELDS: INodeProperties[] = [
 	{
@@ -150,7 +109,43 @@ const RULE_FIELDS: INodeProperties[] = [
 		hint: 'Example: [{"name":"A","url":"https://a.example","weight":50},{"name":"B","url":"https://b.example","weight":50}]',
 	},
 	buildUtmProperty('UTM parameters appended to the destination'),
-	...PIXEL_FIELDS,
+	{
+		displayName: 'Pixels',
+		name: 'pixels',
+		type: 'fixedCollection',
+		typeOptions: { multipleValues: true },
+		default: {},
+		placeholder: 'Add Pixel',
+		description: 'Retargeting pixels fired before the redirect (one per provider, max 5)',
+		options: [
+			{
+				displayName: 'Pixel',
+				name: 'pixel',
+				values: [
+					{
+						displayName: 'Provider',
+						name: 'provider',
+						type: 'options',
+						options: LINK_PIXEL_PROVIDERS.map((value) => ({ name: PIXEL_PROVIDER_LABELS[value], value })),
+						default: 'meta',
+					},
+					{
+						displayName: 'Pixel ID',
+						name: 'id',
+						type: 'string',
+						default: '',
+					},
+				],
+			},
+		],
+	},
+	{
+		displayName: 'Pixels Consent Acknowledged',
+		name: 'pixelsConsentAcknowledged',
+		type: 'boolean',
+		default: false,
+		description: 'Whether you confirm a lawful basis for tracking visitors. Required the first time pixels are set.',
+	},
 ];
 
 /** The control fields appended to the Create / Update Additional Fields. */

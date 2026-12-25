@@ -18,8 +18,6 @@ import { buildQrCodeBulkRow, QR_CODE_BULK_ROUTE } from './helpers';
 import type { IBulkNodeOptions } from '../../types/link-bulk.types';
 import { buildCommonCreateFields, buildCommonUpdateFields, firstText, toText } from '../../utils/link-tool.helpers';
 import { buildQrAccess, buildQrCodeTarget, readQrMode, requiredQrMode } from '../../utils/qr-target.helpers';
-import { buildPixelFields } from '../../utils/short-link-controls.helpers';
-import { PIXEL_FIELDS } from '../../utils/short-link-controls.properties';
 import { uploadQrFile } from '../../utils/qr-file.helpers';
 import { getQrTemplates, requireTemplateId } from '../../utils/qr-templates.helpers';
 import {
@@ -31,7 +29,6 @@ import {
 import { QR_RENDER_PROPERTIES } from '../../utils/qr-render.properties';
 import { QR_CONTENT_CONFIG, QR_EVENT_TIMEZONES, toNodeOptions } from '../../utils/qr-content.config';
 import type { ILinkToolAdditionalFields } from '../../types/common';
-import type { IPixelFields } from '../../types/short-link-controls.types';
 import type {
 	IListParams,
 	IQRCodeFullDetailsResponse,
@@ -1098,8 +1095,6 @@ export class Posty5QrCode implements INodeType {
 						default: '',
 						description: 'Landing page title. Required when Landing Page is on.',
 					},
-					// Dynamic codes only: the API answers 400 on a static one.
-					...PIXEL_FIELDS,
 					{
 						displayName: 'Reference ID',
 						name: 'refId',
@@ -1278,7 +1273,6 @@ export class Posty5QrCode implements INodeType {
 
 					const body: IQRCodeWriteRequest = {
 						...buildCommonCreateFields(additionalFields),
-						...buildPixelFields(additionalFields as IPixelFields, 'create'),
 						templateId: requireTemplateId(this.getNodeParameter('templateId', i, ''), additionalFields),
 						qrCodeTarget: buildQrCodeTarget(qrType, (parameter, fallback) =>
 							this.getNodeParameter(parameter, i, fallback),
@@ -1352,7 +1346,6 @@ export class Posty5QrCode implements INodeType {
 
 					const body: IQRCodeWriteRequest = {
 						...buildCommonUpdateFields(additionalFields, stored),
-						...buildPixelFields(additionalFields as IPixelFields, 'update'),
 						templateId: requireTemplateId(
 							this.getNodeParameter('templateId', i, ''),
 							additionalFields,
