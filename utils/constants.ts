@@ -260,6 +260,9 @@ export const SHORT_LINK_CONTROLS = {
 /** Retargeting pixel providers (`pixelsJoi`). */
 export const LINK_PIXEL_PROVIDERS = ['meta', 'googleAds', 'tiktok', 'linkedin', 'x', 'pinterest'] as const;
 
+/** Whose pixels a link uses. */
+export const LINK_PIXELS_MODES = ['account', 'own', 'none'] as const;
+
 /** Campaign colours (`LINK_CAMPAIGN_COLORS`). */
 export const LINK_CAMPAIGN_COLORS = [
 	'slate', 'red', 'orange', 'amber', 'green', 'teal', 'blue', 'indigo', 'purple', 'pink',

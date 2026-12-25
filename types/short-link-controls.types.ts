@@ -3,9 +3,10 @@
  * health) as the node reads them from its parameters and sends them to the API.
  */
 
-import type { LINK_CAMPAIGN_COLORS, LINK_PIXEL_PROVIDERS } from '../utils/constants';
+import type { LINK_CAMPAIGN_COLORS, LINK_PIXEL_PROVIDERS, LINK_PIXELS_MODES } from '../utils/constants';
 
 export type LinkPixelProviderType = (typeof LINK_PIXEL_PROVIDERS)[number];
+export type LinkPixelsModeType = (typeof LINK_PIXELS_MODES)[number];
 export type LinkCampaignColorType = (typeof LINK_CAMPAIGN_COLORS)[number];
 
 /** The control fields of the Create / Update Additional Fields and of Set Rules' Rules. */
@@ -23,6 +24,7 @@ export interface IShortLinkControlFields {
 	variants?: string | unknown[];
 	pixels?: { pixel?: IShortLinkPixel[] };
 	pixelsConsentAcknowledged?: boolean;
+	pixelsMode?: LinkPixelsModeType;
 	healthMonitor?: boolean;
 }
 
@@ -57,6 +59,7 @@ export interface IShortLinkControlBody {
 	variants?: unknown[] | null;
 	pixels?: IShortLinkPixel[] | null;
 	pixelsConsentAcknowledged?: boolean;
+	pixelsMode?: LinkPixelsModeType;
 	health?: { enabled: boolean };
 }
 

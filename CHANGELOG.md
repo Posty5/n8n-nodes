@@ -7,6 +7,8 @@
 - **Posty5 Short Link:** a **Landing Page Mode** field on Create and Update. *Confirmation Page* (the default) waits
   for Continue; *Quick Redirect Page* loads your Google Analytics and pixels, then forwards by itself. Needs the API
   release with the redirect mode.
+- **Posty5 Short Link:** a **Pixels Mode** field on Create, Update and Set Rules: the pixels of your account settings,
+  the link's own, or none. Needs the API release with account tracking.
 
 ### Changed
 
