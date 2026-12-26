@@ -90,7 +90,7 @@ describe('Posty5ShortLink', () => {
 		it('should show page title and description only when the landing page is on', () => {
 			const [additionalFields] = propertiesNamed(shortLinkNode, 'additionalFields');
 			const options = additionalFields.options as any[];
-			for (const name of ['pageTitle', 'pageDescription']) {
+			for (const name of ['landingPageMode', 'pageTitle', 'pageDescription']) {
 				const option = options.find((item) => item.name === name);
 				expect(option.displayOptions.show.isEnableLandingPage).toEqual([true]);
 			}
@@ -540,6 +540,18 @@ describe('Posty5ShortLink', () => {
 				androidUrl: '',
 				iosUrl: 'myapp://new-ios',
 			});
+		});
+
+		it('should send the landing page mode only when the user set it', async () => {
+			const untouched = mockUpdate({ name: 'Renamed' });
+			await shortLinkNode.execute.call(untouched);
+			expect(requestBody(untouched, 1)).not.toHaveProperty('landingPageMode');
+
+			const changed = mockUpdate({
+				additionalFields: { isEnableLandingPage: true, landingPageMode: 'auto' },
+			});
+			await shortLinkNode.execute.call(changed);
+			expect(requestBody(changed, 1).landingPageMode).toBe('auto');
 		});
 
 		it('should turn the landing page off when the user sets it to false', async () => {

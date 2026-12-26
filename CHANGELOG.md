@@ -1,5 +1,20 @@
 # Changelog
 
+## 6.2.0 - 2026-12-26
+
+### Added
+
+- **Posty5 Short Link:** a **Landing Page Mode** field on Create and Update. *Confirmation Page* (the default) waits
+  for Continue; *Quick Redirect Page* loads your Google Analytics and pixels, then forwards by itself. Needs the API
+  release with the redirect mode.
+- **Posty5 Short Link:** a **Pixels Mode** field on Create, Update and Set Rules: the pixels of your account settings,
+  the link's own, or none. Needs the API release with account tracking.
+
+### Changed
+
+- **Posty5 Short Link:** Page Title and Page Description are optional while Landing Page is on. An empty one is
+  filled from the destination page.
+
 ## 6.1.0 - 2026-11-28
 
 ### Added — workspace default comments

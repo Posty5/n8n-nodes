@@ -75,7 +75,8 @@ Create and manage shortened URLs. Each link counts its visits.
 Create and Update also take, under Additional Fields: **Tags** (comma-separated;
 *Tag* is deprecated but still works), **Campaign**, the access fields above,
 **UTM**, **Routing Rules (JSON)**, **Variants (JSON)**, **Pixels** with **Pixels
-Consent Acknowledged** (required the first time), and **Health Monitor**. List
+Consent Acknowledged** (required the first time), **Pixels Mode** (your account's
+pixels, the link's own, or none), and **Health Monitor**. List
 filters gain Tags and Campaign.
 
 > **Secrets:** the Password field is masked in the editor, but n8n stores node

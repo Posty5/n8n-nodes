@@ -145,6 +145,7 @@ export function buildControlFields(
 	if (typeof fields.pixelsConsentAcknowledged === 'boolean' && fields.pixelsConsentAcknowledged) {
 		body.pixelsConsentAcknowledged = true;
 	}
+	if (fields.pixelsMode) body.pixelsMode = fields.pixelsMode;
 	if (typeof fields.healthMonitor === 'boolean') body.health = { enabled: fields.healthMonitor };
 
 	return body;

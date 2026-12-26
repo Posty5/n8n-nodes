@@ -146,6 +146,18 @@ const RULE_FIELDS: INodeProperties[] = [
 		default: false,
 		description: 'Whether you confirm a lawful basis for tracking visitors. Required the first time pixels are set.',
 	},
+	{
+		displayName: 'Pixels Mode',
+		name: 'pixelsMode',
+		type: 'options',
+		options: [
+			{ name: 'Account Pixels', value: 'account', description: 'The pixels in your account settings, only on a page the link opens' },
+			{ name: 'No Pixels', value: 'none', description: 'Even when your account has pixels' },
+			{ name: 'Own Pixels', value: 'own', description: 'The pixels set on this link' },
+		],
+		default: 'account',
+		description: 'Whose pixels the link uses',
+	},
 ];
 
 /** The control fields appended to the Create / Update Additional Fields. */

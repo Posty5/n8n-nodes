@@ -73,6 +73,7 @@ export function buildCommonCreateFields(fields: ILinkToolAdditionalFields): ILin
 	if (refId) body.refId = refId;
 	if (typeof fields.isEnableLandingPage === 'boolean')
 		body.isEnableLandingPage = fields.isEnableLandingPage;
+	if (fields.landingPageMode) body.landingPageMode = fields.landingPageMode;
 	if (pageInfo) body.pageInfo = pageInfo;
 	return body;
 }
@@ -101,6 +102,8 @@ export function buildCommonUpdateFields(
 	if (stored.templateType) body.templateType = stored.templateType;
 	if (stored.createdFrom) body.createdFrom = stored.createdFrom;
 	if (typeof isEnableLandingPage === 'boolean') body.isEnableLandingPage = isEnableLandingPage;
+	// Not carried over: the API keeps the stored mode when the key is absent.
+	if (fields.landingPageMode) body.landingPageMode = fields.landingPageMode;
 	if (pageInfo) body.pageInfo = pageInfo;
 	return body;
 }
